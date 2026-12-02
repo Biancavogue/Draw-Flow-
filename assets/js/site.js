@@ -198,6 +198,8 @@ if (mainNavigation && ![...mainNavigation.querySelectorAll('a[href]')].some((lin
 }
 
 const themeToggle = document.querySelector('[data-testid="button-theme-toggle"], #button-theme-toggle');
+let themeToggleClickTimes = [];
+let hasShownVisionEasterEgg = false;
 document.querySelectorAll("canvas[id$='-drawing-canvas']").forEach((canvas) => {
   canvas.style.cursor = `${mascotCursor}, crosshair`;
   canvas.style.touchAction = 'none';
@@ -302,7 +304,56 @@ const closeStudyDialog = () => {
   if (startStudyButton) startStudyButton.textContent = 'Start study →';
 };
 
+const showVisionEasterEgg = () => {
+  if (hasShownVisionEasterEgg) return;
+  hasShownVisionEasterEgg = true;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'vision-easter-egg';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Secret vision image');
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'vision-easter-egg__close';
+  closeButton.setAttribute('aria-label', 'Close image');
+  closeButton.textContent = '×';
+
+  const image = document.createElement('img');
+  image.src = '/assets/images/easter.jpg';
+  image.alt = 'A person making a playful mirrored hand gesture';
+
+  const close = () => {
+    if (!overlay.isConnected) return;
+    overlay.remove();
+    document.removeEventListener('keydown', closeOnEscape);
+    themeToggle?.focus();
+  };
+  const closeOnEscape = (event) => {
+    if (event.key === 'Escape') close();
+  };
+
+  closeButton.addEventListener('click', close);
+  overlay.addEventListener('click', (event) => {
+    if (event.target === overlay) close();
+  });
+  document.addEventListener('keydown', closeOnEscape);
+
+  overlay.append(closeButton, image);
+  document.body.append(overlay);
+  closeButton.focus();
+};
+
 themeToggle?.addEventListener('click', () => {
+  const now = Date.now();
+  themeToggleClickTimes = themeToggleClickTimes.filter((time) => now - time <= 10_000);
+  themeToggleClickTimes.push(now);
+  if (themeToggleClickTimes.length >= 5) {
+    themeToggleClickTimes = [];
+    showVisionEasterEgg();
+  }
+
   root.classList.toggle('dark-mode');
   const isDark = root.classList.contains('dark-mode');
   localStorage.setItem('drawflow-theme', isDark ? 'dark' : 'light');
