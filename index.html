@@ -270,34 +270,6 @@
         </div>
       </section>
 
-      <section class="border-t border-border py-12" aria-labelledby="glossary-title">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p class="font-mono-draw text-[10px] uppercase tracking-[.15em] text-accent">Quick reference</p>
-            <h2 id="glossary-title" class="mt-2 font-display text-3xl font-bold">Drawing glossary</h2>
-          </div>
-          <label class="grid gap-1 text-xs font-semibold text-muted-foreground" for="glossary-search">
-            Search terms
-            <input id="glossary-search" type="search" class="focus-ring rounded-md border border-border bg-card px-3 py-2 text-sm text-foreground" placeholder="Try “vanishing point”" autocomplete="off">
-          </label>
-        </div>
-        <dl id="glossary-list" class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-          <div data-glossary-term="form"><dt class="font-display text-lg font-semibold">Form</dt><dd class="text-sm leading-6 text-muted-foreground">A three-dimensional object, or the illusion of volume in a drawing.</dd></div>
-          <div data-glossary-term="horizon line"><dt class="font-display text-lg font-semibold">Horizon line</dt><dd class="text-sm leading-6 text-muted-foreground">The viewer's eye-level line in a perspective drawing.</dd></div>
-          <div data-glossary-term="vanishing point"><dt class="font-display text-lg font-semibold">Vanishing point</dt><dd class="text-sm leading-6 text-muted-foreground">A point where receding parallel lines appear to meet.</dd></div>
-          <div data-glossary-term="orthogonal lines"><dt class="font-display text-lg font-semibold">Orthogonal lines</dt><dd class="text-sm leading-6 text-muted-foreground">Guidelines that recede toward a vanishing point.</dd></div>
-          <div data-glossary-term="cast shadow"><dt class="font-display text-lg font-semibold">Cast shadow</dt><dd class="text-sm leading-6 text-muted-foreground">A shadow an object projects onto another surface when it blocks light.</dd></div>
-          <div data-glossary-term="overlap"><dt class="font-display text-lg font-semibold">Overlap</dt><dd class="text-sm leading-6 text-muted-foreground">A depth cue where one shape covers part of another.</dd></div>
-          <div data-glossary-term="proportion"><dt class="font-display text-lg font-semibold">Proportion</dt><dd class="text-sm leading-6 text-muted-foreground">The relative size of parts compared with one another or the whole.</dd></div>
-          <div data-glossary-term="value"><dt class="font-display text-lg font-semibold">Value</dt><dd class="text-sm leading-6 text-muted-foreground">The lightness or darkness of a tone, used to describe form and light.</dd></div>
-          <div data-glossary-term="btvted"><dt class="font-display text-lg font-semibold">BTVTED</dt><dd class="text-sm leading-6 text-muted-foreground">Bachelor of Technical-Vocational Teacher Education, the degree program context for DrawFlow's technical drawing lessons.</dd></div>
-          <div data-glossary-term="foreshortening"><dt class="font-display text-lg font-semibold">Foreshortening</dt><dd class="text-sm leading-6 text-muted-foreground">A way to draw a form so parts pointing toward the viewer appear shorter.</dd></div>
-          <div data-glossary-term="contour"><dt class="font-display text-lg font-semibold">Contour</dt><dd class="text-sm leading-6 text-muted-foreground">A line that describes an object's visible edge or surface change.</dd></div>
-          <div data-glossary-term="light source"><dt class="font-display text-lg font-semibold">Light source</dt><dd class="text-sm leading-6 text-muted-foreground">The origin and direction of illumination that determine highlights and shadows.</dd></div>
-        </dl>
-        <p id="glossary-empty" class="mt-4 text-sm text-muted-foreground" hidden>No matching terms. Try another search.</p>
-      </section>
-
       <section class="border-t border-border py-12" aria-labelledby="faq-title">
         <p class="font-mono-draw text-[10px] uppercase tracking-[.15em] text-accent">Good to know</p>
         <h2 id="faq-title" class="mt-2 font-display text-3xl font-bold">Frequently asked questions</h2>
@@ -395,19 +367,6 @@
         }
       });
 
-      const glossarySearch = document.getElementById('glossary-search');
-      const glossaryTerms = [...document.querySelectorAll('[data-glossary-term]')];
-      const glossaryEmpty = document.getElementById('glossary-empty');
-      glossarySearch?.addEventListener('input', () => {
-        const query = glossarySearch.value.trim().toLowerCase();
-        let visibleCount = 0;
-        glossaryTerms.forEach(term => {
-          const matches = term.textContent.toLowerCase().includes(query);
-          term.hidden = !matches;
-          if (matches) visibleCount += 1;
-        });
-        if (glossaryEmpty) glossaryEmpty.hidden = visibleCount > 0;
-      });
     });
   </script>
 </body>

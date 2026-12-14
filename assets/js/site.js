@@ -197,6 +197,27 @@ if (mainNavigation && ![...mainNavigation.querySelectorAll('a[href]')].some((lin
   mainNavigation.append(aboutLink);
 }
 
+if (mainNavigation) {
+  const hasGlossary = [...mainNavigation.querySelectorAll('a[href]')].some((link) => (
+    new URL(link.href, window.location.href).pathname.replace(/\/$/, '') === '/pages/glossary'
+  ));
+  if (!hasGlossary) {
+    const glossaryLink = document.createElement('a');
+    glossaryLink.href = '/pages/glossary/';
+    glossaryLink.textContent = 'Glossary';
+    const isGlossaryPage = window.location.pathname.replace(/\/$/, '') === '/pages/glossary';
+    glossaryLink.className = isGlossaryPage
+      ? 'focus-ring rounded-full bg-muted px-3 py-2 text-sm font-semibold'
+      : 'focus-ring rounded-full px-3 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted';
+    if (isGlossaryPage) glossaryLink.setAttribute('aria-current', 'page');
+    const aboutLink = [...mainNavigation.querySelectorAll('a[href]')].find((link) => (
+      new URL(link.href, window.location.href).pathname.replace(/\/$/, '') === '/pages/about'
+    ));
+    if (aboutLink) aboutLink.insertAdjacentElement('afterend', glossaryLink);
+    else mainNavigation.append(glossaryLink);
+  }
+}
+
 const themeToggle = document.querySelector('[data-testid="button-theme-toggle"], #button-theme-toggle');
 let themeToggleClickTimes = [];
 let hasShownVisionEasterEgg = false;
