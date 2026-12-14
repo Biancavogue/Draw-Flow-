@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search common Solid Drawing terms and definitions with the DrawFlow glossary.">
+  <title>Drawing Glossary | DrawFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/assets/js/tailwind-config.js?v=20260926-fonts"></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20260929-responsive-3">
+</head>
+<body>
+  <div class="texture page-shell bg-background text-foreground">
+    <header class="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md">
+      <div class="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-5 sm:px-8">
+        <a href="/" class="focus-ring flex items-center gap-3 rounded-md">
+          <span class="grid h-9 w-9 place-items-center rounded-[11px] bg-primary font-bold text-primary-foreground">DF</span>
+          <span class="font-display text-[1.45rem]">DrawFlow<span class="text-accent">.</span></span>
+        </a>
+        <nav class="hidden items-center gap-1 md:flex" aria-label="Main navigation">
+          <a href="/" class="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted">Home</a>
+          <a href="/pages/lessons/" class="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted">Lessons</a>
+          <a href="/pages/drawing-exercise/exercises/" class="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted">Exercises</a>
+          <a href="/pages/about/" class="focus-ring rounded-full px-4 py-2 text-sm font-semibold text-muted-foreground hover:bg-muted">About</a>
+          <a href="/pages/glossary/" aria-current="page" class="focus-ring rounded-full bg-muted px-4 py-2 text-sm font-semibold">Glossary</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Switch Theme" data-testid="button-theme-toggle" class="focus-ring grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-muted-foreground">&#9790;</button>
+          <button type="button" aria-label="Open menu" aria-expanded="false" data-testid="button-mobile-menu" class="focus-ring grid h-10 w-10 place-items-center rounded-full border border-border md:hidden">&#9776;</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl w-full px-5 pb-16 sm:px-8 flex-1">
+      <section class="page-intro pt-6" aria-labelledby="glossary-title">
+        <p class="font-mono-draw text-[10px] uppercase tracking-[.18em] text-accent">Quick reference</p>
+        <h1 id="glossary-title" class="mt-4 max-w-4xl font-display text-6xl leading-[.9] sm:text-8xl">Drawing glossary</h1>
+        <p class="mt-7 max-w-3xl text-base leading-7 text-muted-foreground">Review the key terms used in DrawFlow lessons and exercises.</p>
+      </section>
+
+      <section class="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8" aria-label="Drawing terms">
+        <div class="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="font-mono-draw text-[10px] uppercase tracking-[.15em] text-accent">12 terms</p>
+            <h2 class="mt-2 font-display text-3xl">Find a term</h2>
+          </div>
+          <label class="grid gap-2 text-xs font-semibold text-muted-foreground" for="glossary-search">
+            Search terms
+            <input id="glossary-search" type="search" class="focus-ring min-w-64 rounded-md border border-border bg-background px-3 py-2.5 text-sm text-foreground" placeholder="Try “vanishing point”" autocomplete="off">
+          </label>
+        </div>
+
+        <dl id="glossary-list" class="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="form"><dt class="font-display text-lg font-semibold">Form</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">A three-dimensional object, or the illusion of volume in a drawing.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="horizon line"><dt class="font-display text-lg font-semibold">Horizon line</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">The viewer's eye-level line in a perspective drawing.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="vanishing point"><dt class="font-display text-lg font-semibold">Vanishing point</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">A point where receding parallel lines appear to meet.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="orthogonal lines"><dt class="font-display text-lg font-semibold">Orthogonal lines</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">Guidelines that recede toward a vanishing point.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="cast shadow"><dt class="font-display text-lg font-semibold">Cast shadow</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">A shadow an object projects onto another surface when it blocks light.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="overlap"><dt class="font-display text-lg font-semibold">Overlap</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">A depth cue where one shape covers part of another.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="proportion"><dt class="font-display text-lg font-semibold">Proportion</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">The relative size of parts compared with one another or the whole.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="value"><dt class="font-display text-lg font-semibold">Value</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">The lightness or darkness of a tone, used to describe form and light.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="btvted"><dt class="font-display text-lg font-semibold">BTVTED</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">Bachelor of Technical-Vocational Teacher Education, the degree program context for DrawFlow's technical drawing lessons.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="foreshortening"><dt class="font-display text-lg font-semibold">Foreshortening</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">A way to draw a form so parts pointing toward the viewer appear shorter.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="contour"><dt class="font-display text-lg font-semibold">Contour</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">A line that describes an object's visible edge or surface change.</dd></div>
+          <div class="rounded-lg border border-border/70 bg-background p-4" data-glossary-term="light source"><dt class="font-display text-lg font-semibold">Light source</dt><dd class="mt-1 text-sm leading-6 text-muted-foreground">The origin and direction of illumination that determine highlights and shadows.</dd></div>
+        </dl>
+        <p id="glossary-empty" class="mt-5 rounded-lg border border-border bg-background p-4 text-sm text-muted-foreground" hidden>No matching terms. Try another search.</p>
+      </section>
+    </main>
+
+    <footer class="border-t border-border py-8 text-center text-xs text-muted-foreground">DrawFlow &copy; 2026</footer>
+  </div>
+
+  <script src="/assets/js/site.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const search = document.getElementById('glossary-search');
+      const terms = [...document.querySelectorAll('[data-glossary-term]')];
+      const empty = document.getElementById('glossary-empty');
+
+      search?.addEventListener('input', () => {
+        const query = search.value.trim().toLowerCase();
+        let visibleCount = 0;
+        terms.forEach((term) => {
+          const matches = term.textContent.toLowerCase().includes(query);
+          term.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+        if (empty) empty.hidden = visibleCount > 0;
+      });
+    });
+  </script>
+</body>
+</html>
